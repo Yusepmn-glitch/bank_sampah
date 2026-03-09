@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span>Bank Sampah Desa</span>
+        <div>
+            <a href="dashboard.html">Beranda</a>
+            <a href="tambah_setoran.html">Tambah Setoran</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Riwayat Setoran</h1>
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiket</th>
+                        <th>Nama</th>
+                        <th>Jenis</th>
+                        <th>Berat</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="setoranTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script>
+        async function loadSetoran() {
+            const res = await apiFetch('setoran');
+            if (res.success) {
+                const tbody = document.getElementById('setoranTable');
+                tbody.innerHTML = res.data.map(s => `
+                    <tr>
+                        <td>${s.kode_tiket}</td>
+                        <td>${s.nama}</td>
+                        <td>${s.jenis_sampah}</td>
+                        <td>${s.berat} kg</td>
+                        <td>${s.status}</td>
+                        <td>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteSetoran(${s.id})">Hapus</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function deleteSetoran(id) {
+            if (confirm('Hapus data ini?')) {
+                const res = await apiFetch(`setoran/${id}`, { method: 'DELETE' });
+                if (res.success) loadSetoran();
+            }
+        }
+
+        loadSetoran();
+    </script>
+</body>
+</html>

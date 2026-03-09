@@ -1,0 +1,3 @@
+This project uses the following tables:
+- users: Store user accounts for JWT and Session auth.
+- setoran_sampah: Store deposit records (kode_tiket, nama, jenis_sampah, berat, keterangan, status).

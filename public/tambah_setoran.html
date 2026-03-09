@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Setoran - Bank Sampah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <span>Bank Sampah Desa</span>
+        <div>
+            <a href="dashboard.html">Beranda</a>
+            <a href="tambah_setoran.html">Tambah Setoran</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <h2>Tambah Setoran Baru</h2>
+            <form id="setoranForm">
+                <div class="form-group">
+                    <label>Kode Tiket</label>
+                    <input type="text" id="kode_tiket" required placeholder="TKT-2024-XXXX">
+                </div>
+                <div class="form-group">
+                    <label>Nama Pengirim</label>
+                    <input type="text" id="nama" required>
+                </div>
+                <div class="form-group">
+                    <label>Jenis Sampah</label>
+                    <select id="jenis_sampah">
+                        <option value="Plastik">Plastik</option>
+                        <option value="Kertas">Kertas</option>
+                        <option value="Logam">Logam</option>
+                        <option value="Organik">Organik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Berat (kg)</label>
+                    <input type="number" step="0.01" id="berat" required>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <textarea id="keterangan" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Simpan Setoran</button>
+            </form>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script>
+        document.getElementById('setoranForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const res = await apiFetch('setoran', {
+                method: 'POST',
+                body: JSON.stringify({
+                    kode_tiket: document.getElementById('kode_tiket').value,
+                    nama: document.getElementById('nama').value,
+                    jenis_sampah: document.getElementById('jenis_sampah').value,
+                    berat: document.getElementById('berat').value,
+                    keterangan: document.getElementById('keterangan').value,
+                    status: 'Menunggu'
+                })
+            });
+            if (res.success) {
+                alert('Setoran berhasil disimpan');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(JSON.stringify(res.data));
+            }
+        };
+    </script>
+</body>
+</html>

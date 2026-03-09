@@ -1,0 +1,6 @@
+* text=auto
+*.php diff=php
+*.stylelintrc binary
+*.json -text
+*.lock -text
+*.sh text eol=lf
